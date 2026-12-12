@@ -31,6 +31,7 @@ h1,h2,h3{margin:.3em 0}
 .slide .txt{font-size:20px;line-height:1.45}
 .slide .txt b{color:#b5121b}
 .ord{background:#e6f0ff;border-left:6px solid #1f6feb;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:17px;line-height:1.4}.ord div{margin-top:4px}
+.hus h3{margin-top:18px}.hus .r{background:#fff;border:2px solid #eee;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:18px}.hus .r b{color:#b5121b}.sum{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.sum{grid-template-columns:1fr}}.sum div{background:#e6f0ff;border-radius:12px;padding:10px 14px;font-size:17px}
 .mem{background:#fff3c4;border:3px dashed #e09b00;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:18px}
 .dots{display:flex;gap:6px;justify-content:center;margin:12px 0}
 .dots span{width:12px;height:12px;border-radius:50%;background:#ccc}.dots span.on{background:var(--blue)}
@@ -88,6 +89,7 @@ table.terms td:last-child{font-style:italic;font-weight:700;color:#1f3c88}
   </div>
   <div class="menu">
     <button class="big b-green" onclick="startLearn('jg')">📖 Lær historiene<small>Bildefortelling, steg for steg</small></button>
+    <button class="big b-gold" onclick="startLearn('hus')">🧠 Huskeregler og pugge-tips<small>Lure triks så du husker alt</small></button>
     <button class="big b-red" onclick="pickQuiz()">⚔️ Quiz hos Sensei Ove<small>Svar riktig og få poeng!</small></button>
   </div>
   <div class="card" style="margin-top:16px">
@@ -102,6 +104,7 @@ table.terms td:last-child{font-style:italic;font-weight:700;color:#1f3c88}
     <button class="btn" id="t-jg" onclick="startLearn('jg')">Joong-Gun</button>
     <button class="btn" id="t-tg" onclick="startLearn('tg')">Toi-Gye</button>
     <button class="btn" id="t-ord" onclick="startLearn('ord')">Koreanske ord</button>
+    <button class="btn" id="t-hus" onclick="startLearn('hus')" style="background:#e09b00">🧠 Huskeregler</button>
     <button class="btn sec" onclick="show('menu')">🏠 Meny</button>
   </div>
   <div class="card" id="learnCard"></div>
@@ -237,6 +240,45 @@ const LEARN = {
  ]}
 };
 
+
+const HUS=`<div class="hus"><h2>🧠 Huskeregler og pugge-tips</h2>
+<h3>⚡ Superkort: hvis du bare husker dette, går det bra</h3>
+<div class="sum"><div><b>Joong-Gun (32)</b><br>• An Joong-Gun, lærer som elsket Korea<br>• Skjøt japaneren Ito i Harbin<br>• Døde 26. mars 1910, 32 år gammel<br>• 32 år = 32 bevegelser</div>
+<div><b>Toi-Gye (37)</b><br>• Kallenavnet til læreren Yi Hwang<br>• Levde 1501–1570<br>• Født på breddegrad 37 = 37 bevegelser<br>• Betyr «tilbakevendende elv»<br>• Formen = tegnet for «lærer»</div></div>
+
+<h3>🔢 Tallene</h3>
+<div class="r"><b>32 = alder.</b> An Joong-Gun ble bare 32 år. Én bevegelse for hvert år han levde. 🎂</div>
+<div class="r"><b>37 = streken på kartet.</b> Yi Hwang ble født ved den usynlige streken nr. 37. 🌍</div>
+<div class="r"><b>J kommer før T i alfabetet</b>, og 32 kommer før 37. J-oong-Gun = 32, T-oi-Gye = 37.</div>
+<div class="r"><b>1905 → 1910:</b> Ito ble sjef over Korea i 1905. Fem år senere, i 1910, døde An Joong-Gun. (5 år, og han satt 5 måneder i fengsel. Mye «5»!)</div>
+<div class="r"><b>1501–1570:</b> Yi Hwang ble født rett etter år 1500, og døde i 1570. Han levde for over 450 år siden.</div>
+
+<h3>📖 Joong-Gun som en film (4 scener)</h3>
+<div class="r">🏫 <b>1. Læreren</b> – An Joong-Gun har en skole (Sam Heung).<br>⚔️ <b>2. Kampen</b> – Japan tar over Korea. Han leder 300 soldater i nord.<br>🚂 <b>3. Toget</b> – Ito går av toget i Harbin for å møte en russisk general. An skyter ham.<br>⛓️ <b>4. Fengselet</b> – 5 måneder, skriver «De beste elvene og fjellene» på veggen, dør 32 år gammel.</div>
+<div class="r">Huskeregel: <b>«Ito tok toget til Harbin, men kom aldri videre.»</b></div>
+
+<h3>🌊 Toi-Gye</h3>
+<div class="r"><b>Begge var lærere!</b> An Joong-Gun hadde en skole, og Yi Hwang var en klok lærer. Derfor er formen i Toi-Gye tegnet for «lærer».</div>
+<div class="r"><b>«Tilbakevendende elv»:</b> tenk at du går mønsteret fram og så <i>tilbake</i>, akkurat som elva som snur. 🐟</div>
+<div class="r"><b>Respekt:</b> Yi Hwang lærte bort å være snill og vise respekt for foreldre, besteforeldre og ledere – akkurat som vi bukker i taekwondo. 🙇</div>
+
+<h3>🗣️ Koreanske ord</h3>
+<div class="r"><b>Il – I – Sam = 1 – 2 – 3.</b> Ilbo = 1 steg, Ibo = 2 steg, Sambo = 3 steg (matsogi = sparring).</div>
+<div class="r"><b>Ap</b> = <b>A</b>lltid foran (frontspark) · <b>Yop</b> = s<b>y</b>den / side · <b>Dwit</b> = <b>d</b>ytt bakover (bakspark)</div>
+<div class="r"><b>Dollyo</b> = <b>D</b>rei rundt (svingspark) · <b>Bandae</b> = baklengs / omvendt</div>
+<div class="r"><b>Twimyo</b> = flygende (tenk «hoppe i lufta») · <b>Jayoo</b> = fri (frisparring) · <b>Ho sin sul</b> = selvforsvar</div>
+<div class="r"><b>Saju</b> = fire retninger (firevendinger). <b>Tul</b> = mønster.</div>
+
+<h3>💪 Slik pugger du best</h3>
+<div class="r">1️⃣ <b>Fortell historien høyt</b>, som om du forteller en film til en venn.</div>
+<div class="r">2️⃣ <b>Lær tallene først</b> (32 og 37), så resten.</div>
+<div class="r">3️⃣ <b>Forklar det til mamma eller pappa.</b> Når du kan lære bort noe, kan du det!</div>
+<div class="r">4️⃣ <b>Ta quizen mange ganger.</b> Feil er bra – da lærer hjernen. Se på listen over det du bommet på.</div>
+<div class="r">5️⃣ <b>Tenk på historien når du går mønsteret.</b> Da kobler hjernen bevegelsene til historien.</div>
+<div class="r">6️⃣ <b>Rett før graderingen:</b> pust rolig – 4 sekunder inn, 4 sekunder ut. Husker du ikke alt, si det du husker. Det er helt OK! 🥋</div>
+<div class="row" style="margin-top:14px"><button class="btn" style="background:var(--green)" onclick="startLearn('jg')">📖 Les historiene</button><button class="btn" style="background:var(--red)" onclick="startQuiz('alt')">⚔️ Test deg selv!</button></div>
+</div>`;
+
 const TERMS = [
  ["Firevendinger","Saju"],
  ["Gjennomtrengende sidespark (firevendinger)","Saju yop cha jirugi"],
@@ -313,9 +355,10 @@ function loadStats(){$('best').textContent=(+LS.tkdBest||0)+" poeng";$('played')
 loadStats();
 
 /* ---------- Learn ---------- */
-function startLearn(k){learnKey=k;slideIdx=0;show('learn');['jg','tg','ord'].forEach(x=>$('t-'+x).classList.toggle('act',x===k));renderLearn();}
+function startLearn(k){learnKey=k;slideIdx=0;show('learn');['jg','tg','ord','hus'].forEach(x=>$('t-'+x).classList.toggle('act',x===k));renderLearn();}
 function renderLearn(){
  const c=$('learnCard');
+ if(learnKey==='hus'){c.innerHTML=HUS;return;}
  if(learnKey==='ord'){
   c.innerHTML=`<h2>🗣️ Koreanske ord (3. gup)</h2><p style="font-size:17px">Disse ordene er koreansk. Huskeregel: <b>il</b>=1, <b>i</b>=2, <b>sam</b>=3 · <b>ap</b>=front, <b>yop</b>=side, <b>dwit</b>=bak, <b>dollyo</b>=sving, <b>bandae</b>=omvendt, <b>twimyo</b>=flygende</p>
   <table class="terms">${TERMS.map(t=>`<tr><td>${t[0]}</td><td>${t[1]}</td></tr>`).join('')}</table>
