@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taekwondo-teori med Sensei Ove</title>
+<meta name="claude:search" content="Et quizspill og en bildefortelling for taekwondo-teori til 3. gup blått belte. Barnet leser historiene om mønstrene Joong-Gun og Toi-Gye, og svarer deretter på spørsmål foran en tegnet sensei i en dojo for å samle poeng. Ligner et enkelt flervalgs-quizspill med poeng, streak og rekord.">
+<style>
+:root{--bg:#1d2340;--panel:#fffaf0;--ink:#1b1b2f;--blue:#1f6feb;--red:#d62828;--gold:#f4b400;--green:#2a9d55}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at 50% 0%,#3a4377,#1d2340 70%);color:var(--ink);min-height:100vh}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+h1,h2,h3{margin:.3em 0}
+.screen{display:none}.screen.on{display:block}
+.card{background:var(--panel);border-radius:18px;padding:20px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.title{color:#fff;text-align:center}
+.title h1{font-size:clamp(28px,6vw,46px);letter-spacing:1px;text-shadow:0 3px 0 #000}
+.title p{opacity:.85;font-size:18px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+.big{display:block;width:100%;border:0;border-radius:16px;padding:22px 16px;font-size:22px;font-weight:800;cursor:pointer;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.35);transition:transform .08s}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.big small{display:block;font-weight:500;font-size:15px;opacity:.9;margin-top:4px}
+.b-blue{background:var(--blue)}.b-red{background:var(--red)}.b-gold{background:#e09b00}.b-green{background:var(--green)}.b-gray{background:#555}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-size:18px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff}
+.btn.sec{background:#ddd;color:#222}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+/* Learn */
+.slide{min-height:360px;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+@media (max-width:700px){.slide{grid-template-columns:1fr}}
+.slide svg{width:100%;height:auto;border-radius:14px;background:#e9f1ff}
+.slide .txt{font-size:20px;line-height:1.45}
+.slide .txt b{color:#b5121b}
+.mem{background:#fff3c4;border:3px dashed #e09b00;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:18px}
+.dots{display:flex;gap:6px;justify-content:center;margin:12px 0}
+.dots span{width:12px;height:12px;border-radius:50%;background:#ccc}.dots span.on{background:var(--blue)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{flex:1;min-width:140px}
+.tabs .act{outline:4px solid var(--gold)}
+table.terms{width:100%;border-collapse:collapse;font-size:18px}
+table.terms td{padding:8px;border-bottom:1px solid #ddd}
+table.terms td:last-child{font-style:italic;font-weight:700;color:#1f3c88}
+/* Dojo */
+.dojo{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(#f3e3c3 0 62%,#b07a45 62% 100%);height:300px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.dojo .wallline{position:absolute;left:0;right:0;top:62%;height:6px;background:#7a4f28}
+.dojo .scroll{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:120px;height:120px;background:#fff;border:6px solid #6b3e1e;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:56px}
+.dojo .flagL,.dojo .flagR{position:absolute;top:26px;width:70px;height:46px;border:2px solid #333;background:#fff}
+.dojo .flagL{left:6%}.dojo .flagR{right:6%}
+.dojo .ove{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:200px}
+.dojo .kid{position:absolute;left:4%;bottom:-6px;width:120px}
+.bubble{position:absolute;right:4%;top:14px;max-width:38%;background:#fff;border-radius:16px;padding:10px 12px;font-size:17px;font-weight:600;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.bubble:after{content:"";position:absolute;left:-14px;top:30px;border:8px solid transparent;border-right:14px solid #fff}
+.hud{display:flex;justify-content:space-between;color:#fff;font-weight:800;font-size:20px;margin:10px 4px}
+.hud .pts{color:var(--gold)}
+.q{font-size:clamp(20px,3.5vw,26px);font-weight:800;margin-bottom:14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:600px){.opts{grid-template-columns:1fr}}
+.opt{border:3px solid #1f3c88;background:#fff;border-radius:14px;padding:16px;font-size:19px;font-weight:700;cursor:pointer;text-align:left}
+.opt:hover{background:#eef4ff}
+.opt.right{background:#c9f2d6;border-color:var(--green)}
+.opt.wrong{background:#ffd3d3;border-color:var(--red)}
+.opt:disabled{cursor:default}
+.explain{margin-top:14px;font-size:18px;background:#eef4ff;border-radius:12px;padding:12px;display:none}
+.explain.on{display:block}
+.ove .mouth-happy,.ove .mouth-sad,.ove .mouth-neutral{display:none}
+.ove.happy .mouth-happy,.ove.sad .mouth-sad,.ove.neutral .mouth-neutral{display:block}
+.ove.happy{animation:bounce .5s}
+.ove.sad{animation:shake .4s}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}40%{transform:translateX(-50%) translateY(-18px)}}
+@keyframes shake{0%,100%{transform:translateX(-50%)}25%{transform:translateX(-53%)}75%{transform:translateX(-47%)}}
+.stars{font-size:48px;text-align:center;letter-spacing:6px}
+.belt{height:22px;border-radius:6px;background:var(--blue);position:relative;margin:10px auto;max-width:360px}
+.belt i{position:absolute;top:0;bottom:0;width:10px;background:#111}
+.pop{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:44px;font-weight:900;color:var(--gold);text-shadow:0 3px 0 #000;pointer-events:none;opacity:0}
+.pop.go{animation:pop 1s}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}30%{opacity:1;transform:translate(-50%,-60%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-120%)}}
+.foot{color:#cfd6ff;text-align:center;font-size:13px;margin:18px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- MENU -->
+<section id="menu" class="screen on">
+  <div class="title">
+    <h1>🥋 Dojo til Sensei Ove</h1>
+    <p>Teori til gradering: blått belte, 3. gup (Joong-Gun og Toi-Gye)</p>
+  </div>
+  <div class="menu">
+    <button class="big b-green" onclick="startLearn('jg')">📖 Lær historiene<small>Bildefortelling, steg for steg</small></button>
+    <button class="big b-red" onclick="pickQuiz()">⚔️ Quiz hos Sensei Ove<small>Svar riktig og få poeng!</small></button>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="row"><b>🏆 Din rekord:</b> <span id="best">0 poeng</span></div>
+    <div class="row" style="margin-top:6px"><b>🎯 Antall quizer spilt:</b> <span id="played">0</span></div>
+  </div>
+</section>
+
+<!-- LEARN -->
+<section id="learn" class="screen">
+  <div class="tabs">
+    <button class="btn" id="t-jg" onclick="startLearn('jg')">Joong-Gun</button>
+    <button class="btn" id="t-tg" onclick="startLearn('tg')">Toi-Gye</button>
+    <button class="btn" id="t-ord" onclick="startLearn('ord')">Koreanske ord</button>
+    <button class="btn sec" onclick="show('menu')">🏠 Meny</button>
+  </div>
+  <div class="card" id="learnCard"></div>
+</section>
+
+<!-- PICK -->
+<section id="pick" class="screen">
+  <div class="title"><h1>Velg utfordring</h1><p>Sensei Ove venter i dojoen…</p></div>
+  <div class="menu">
+    <button class="big b-blue" onclick="startQuiz('jg')">Joong-Gun<small>32 bevegelser</small></button>
+    <button class="big b-gold" onclick="startQuiz('tg')">Toi-Gye<small>37 bevegelser</small></button>
+    <button class="big b-green" onclick="startQuiz('ord')">Koreanske ord<small>Spark og sparring</small></button>
+    <button class="big b-red" onclick="startQuiz('alt')">ALT! 🔥<small>Graderingsprøven</small></button>
+  </div>
+  <p style="text-align:center"><button class="btn sec" onclick="show('menu')">🏠 Meny</button></p>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="screen">
+  <div class="hud"><span id="qnum">Spørsmål 1/10</span><span class="pts" id="pts">⭐ 0</span><span id="streak"></span></div>
+  <div class="dojo">
+    <div class="scroll">道</div>
+    <div class="flagL" title="Norge"><svg viewBox="0 0 22 16" width="100%" height="100%"><rect width="22" height="16" fill="#ba0c2f"/><rect x="6" width="4" height="16" fill="#fff"/><rect y="6" width="22" height="4" fill="#fff"/><rect x="7" width="2" height="16" fill="#00205b"/><rect y="7" width="22" height="2" fill="#00205b"/></svg></div>
+    <div class="flagR" title="Korea"><svg viewBox="0 0 30 20" width="100%" height="100%"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5" fill="#cd2e3a"/><path d="M10 10a5 5 0 0 0 10 0a2.5 2.5 0 0 0-5 0a2.5 2.5 0 0 1-5 0" fill="#0047a0"/><g fill="#000"><rect x="3" y="3" width="4" height="1" transform="rotate(-34 5 3.5)"/><rect x="23" y="3" width="4" height="1" transform="rotate(34 25 3.5)"/><rect x="3" y="16" width="4" height="1" transform="rotate(34 5 16.5)"/><rect x="23" y="16" width="4" height="1" transform="rotate(-34 25 16.5)"/></g></svg></div>
+    <div class="wallline"></div>
+    <svg class="ove neutral" id="ove" viewBox="0 0 200 260">
+      <!-- legs -->
+      <rect x="70" y="190" width="26" height="66" rx="8" fill="#fff" stroke="#999"/>
+      <rect x="104" y="190" width="26" height="66" rx="8" fill="#fff" stroke="#999"/>
+      <!-- body dobok -->
+      <path d="M50 110 Q100 92 150 110 L158 200 L42 200 Z" fill="#fff" stroke="#999" stroke-width="2"/>
+      <path d="M100 104 L78 150 M100 104 L122 150" stroke="#222" stroke-width="5"/>
+      <!-- black belt -->
+      <rect x="44" y="160" width="112" height="14" fill="#111"/>
+      <path d="M95 172 l-12 26 l10 2 l8 -24 M105 172 l12 26 l-10 2 l-8 -24" fill="#111"/>
+      <text x="138" y="171" font-size="8" fill="#f4b400" font-weight="bold">IV</text>
+      <!-- arms crossed -->
+      <path d="M52 115 Q30 150 70 150 L130 146" stroke="#fff" stroke-width="22" stroke-linecap="round" fill="none"/>
+      <path d="M148 115 Q170 150 130 152 L72 146" stroke="#f0f0f0" stroke-width="22" stroke-linecap="round" fill="none"/>
+      <circle cx="132" cy="146" r="10" fill="#f2c9a0"/><circle cx="70" cy="150" r="10" fill="#f2c9a0"/>
+      <!-- head -->
+      <rect x="88" y="86" width="24" height="20" fill="#f2c9a0"/>
+      <circle cx="100" cy="60" r="36" fill="#f2c9a0"/>
+      <!-- hair grey, beard -->
+      <path d="M64 56 Q66 18 100 20 Q134 18 136 56 Q128 36 100 36 Q72 36 64 56Z" fill="#8a8a8a"/>
+      <path d="M72 74 Q100 112 128 74 Q120 96 100 98 Q80 96 72 74Z" fill="#9a9a9a"/>
+      <!-- eyebrows / eyes -->
+      <path d="M78 48 l16 4 M122 48 l-16 4" stroke="#555" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="87" cy="60" r="4" fill="#222"/><circle cx="113" cy="60" r="4" fill="#222"/>
+      <!-- mouths -->
+      <path class="mouth-neutral" d="M90 82 h20" stroke="#5a2a1a" stroke-width="4" stroke-linecap="round"/>
+      <path class="mouth-happy" d="M86 78 Q100 94 114 78" stroke="#5a2a1a" stroke-width="4" fill="#fff" stroke-linecap="round"/>
+      <path class="mouth-sad" d="M88 86 Q100 76 112 86" stroke="#5a2a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+    <svg class="kid" viewBox="0 0 120 170">
+      <!-- kid seen from behind -->
+      <circle cx="60" cy="40" r="26" fill="#5a3a22"/>
+      <path d="M22 80 Q60 62 98 80 L104 160 L16 160 Z" fill="#fff" stroke="#999" stroke-width="2"/>
+      <rect x="18" y="118" width="84" height="12" fill="#1f6feb"/>
+      <rect x="80" y="118" width="5" height="12" fill="#111"/><rect x="88" y="118" width="5" height="12" fill="#111"/><rect x="96" y="118" width="4" height="12" fill="#111"/>
+      <text x="60" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f3c88">DU</text>
+    </svg>
+    <div class="bubble" id="bubble">Velkommen til dojoen min!</div>
+    <div class="pop" id="pop">+10</div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="q" id="qtext"></div>
+    <div class="opts" id="opts"></div>
+    <div class="explain" id="explain"></div>
+    <div class="row" style="margin-top:12px"><button class="btn sec" onclick="show('menu')">🏠 Avslutt</button><button class="btn" id="next" style="display:none" onclick="nextQ()">Neste ➜</button></div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section id="result" class="screen">
+  <div class="card" style="text-align:center">
+    <h2 id="rTitle"></h2>
+    <div class="stars" id="rStars"></div>
+    <p style="font-size:22px" id="rText"></p>
+    <p style="font-size:18px" id="rOve"></p>
+    <div id="rWrong" style="text-align:left"></div>
+    <div class="row" style="justify-content:center;margin-top:16px">
+      <button class="btn" onclick="startQuiz(mode)">🔁 Prøv igjen</button>
+      <button class="btn" style="background:var(--green)" onclick="startLearn(mode==='alt'?'jg':mode)">📖 Lær mer</button>
+      <button class="btn sec" onclick="show('menu')">🏠 Meny</button>
+    </div>
+  </div>
+</section>
+
+<div class="foot">Innholdet følger klubbens pensumbok (Blått belte, 3. gup). Lykke til på graderingen! 🥋</div>
+</div>
+
+<script>
+/* ---------- Illustrations (simple SVG scenes) ---------- */
+const S = {
+ teacher:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#e9f1ff"/><rect x="20" y="20" width="160" height="90" fill="#2f4f3f" stroke="#7a4f28" stroke-width="6"/><text x="100" y="72" fill="#fff" font-size="22" text-anchor="middle">가 나 다</text><circle cx="230" cy="80" r="24" fill="#f2c9a0"/><path d="M215 70 q15-20 30 0" fill="#222"/><rect x="205" y="104" width="50" height="80" rx="10" fill="#333"/><circle cx="60" cy="170" r="14" fill="#f2c9a0"/><circle cx="110" cy="170" r="14" fill="#f2c9a0"/><circle cx="160" cy="170" r="14" fill="#f2c9a0"/><rect x="40" y="186" width="140" height="20" fill="#7a4f28"/><text x="150" y="214" font-size="13" text-anchor="middle">Sam Heung-skolen</text></svg>`,
+ map:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#bfe3ff"/><path d="M120 20 L190 30 L200 70 L180 110 L195 150 L170 200 L130 190 L140 150 L120 110 L135 70 Z" fill="#9bd18b" stroke="#2a6b2a" stroke-width="3"/><text x="160" y="125" font-size="16" text-anchor="middle" font-weight="bold">KOREA</text><path d="M240 120 Q270 140 260 200" stroke="#c44" stroke-width="10" fill="none"/><text x="262" y="110" font-size="13" text-anchor="middle">Japan</text><g font-size="20"><text x="140" y="60">⚔️</text><text x="170" y="60">⚔️</text></g><text x="150" y="210" font-size="12" text-anchor="middle">Motstand i nord: ca. 300 soldater</text></svg>`,
+ ito:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#f5ecff"/><circle cx="150" cy="70" r="30" fill="#f2c9a0"/><path d="M128 84 q22 14 44 0" stroke="#666" stroke-width="5" fill="none"/><rect x="115" y="100" width="70" height="90" rx="10" fill="#222"/><path d="M150 100 l-8 30 l8 50 l8-50z" fill="#fff"/><rect x="120" y="20" width="60" height="20" rx="4" fill="#222"/><rect x="132" y="6" width="36" height="20" fill="#222"/><text x="150" y="212" font-size="14" text-anchor="middle">Hiro Bumi Ito – generalguvernør 1905</text></svg>`,
+ station:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#dfe6ee"/><rect x="0" y="150" width="300" height="70" fill="#777"/><rect x="0" y="170" width="300" height="6" fill="#444"/><rect x="0" y="190" width="300" height="6" fill="#444"/><rect x="20" y="80" width="150" height="70" rx="8" fill="#2b5d34"/><rect x="30" y="92" width="26" height="22" fill="#cfe"/><rect x="66" y="92" width="26" height="22" fill="#cfe"/><rect x="102" y="92" width="26" height="22" fill="#cfe"/><circle cx="50" cy="152" r="10" fill="#222"/><circle cx="140" cy="152" r="10" fill="#222"/><rect x="0" y="20" width="300" height="34" fill="#7a4f28"/><text x="150" y="44" fill="#fff" font-size="18" text-anchor="middle" font-weight="bold">HARBIN</text><circle cx="230" cy="100" r="14" fill="#f2c9a0"/><rect x="218" y="114" width="24" height="36" fill="#335"/><text x="230" y="80" font-size="12" text-anchor="middle">An Joong-Gun</text></svg>`,
+ prison:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#9a9a9a"/><rect x="20" y="20" width="260" height="180" fill="#b8b0a0"/><text x="150" y="70" font-size="22" text-anchor="middle" fill="#3a2a1a" font-style="italic">«De beste elvene</text><text x="150" y="98" font-size="22" text-anchor="middle" fill="#3a2a1a" font-style="italic">og fjellene»</text><path d="M60 170 l40-50 l30 30 l30-45 l50 65z" fill="#6c8a5c"/><path d="M40 182 q60-14 110 0 t110 0" stroke="#3a6fb0" stroke-width="6" fill="none"/><g stroke="#333" stroke-width="6"><line x1="20" y1="20" x2="20" y2="200"/><line x1="70" y1="20" x2="70" y2="200"/><line x1="230" y1="20" x2="230" y2="200"/><line x1="280" y1="20" x2="280" y2="200"/></g></svg>`,
+ n32:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#fff3c4"/><text x="150" y="120" font-size="110" font-weight="900" text-anchor="middle" fill="#b5121b">32</text><text x="150" y="160" font-size="20" text-anchor="middle">år gammel = 32 bevegelser</text><text x="150" y="196" font-size="16" text-anchor="middle">26. mars 1910 – Lui-Shung-fengselet</text></svg>`,
+ scholar:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#fff8e6"/><circle cx="110" cy="80" r="28" fill="#f2c9a0"/><rect x="92" y="40" width="36" height="16" fill="#222"/><path d="M110 108 L70 200 L150 200Z" fill="#3b5ba5"/><rect x="160" y="120" width="110" height="70" fill="#f3e2b3" stroke="#7a4f28" stroke-width="3"/><g stroke="#444" stroke-width="2"><line x1="175" y1="135" x2="175" y2="180"/><line x1="190" y1="135" x2="190" y2="180"/><line x1="205" y1="135" x2="205" y2="180"/><line x1="220" y1="135" x2="220" y2="180"/><line x1="235" y1="135" x2="235" y2="180"/><line x1="250" y1="135" x2="250" y2="180"/></g><text x="150" y="30" font-size="16" text-anchor="middle">Yi Hwang  (1501–1570)</text></svg>`,
+ lat37:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#bfe3ff"/><path d="M120 20 L190 30 L200 70 L180 110 L195 150 L170 200 L130 190 L140 150 L120 110 L135 70 Z" fill="#9bd18b" stroke="#2a6b2a" stroke-width="3"/><line x1="0" y1="130" x2="300" y2="130" stroke="#d62828" stroke-width="4" stroke-dasharray="10 6"/><text x="10" y="122" font-size="18" font-weight="bold" fill="#d62828">37° breddegrad</text><circle cx="172" cy="130" r="8" fill="#f4b400" stroke="#000"/><text x="210" y="160" font-size="13">Fødested</text><text x="210" y="176" font-size="13">(Kyong Sang Do)</text></svg>`,
+ river:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#e6f7ea"/><path d="M0 60 C80 20 120 120 200 80 S280 40 300 70 L300 110 C260 80 240 140 190 130 S80 70 0 110Z" fill="#4aa3df"/><path d="M60 160 l20-6 l-6 18" stroke="#1f3c88" stroke-width="4" fill="none"/><path d="M80 154 C140 200 200 120 240 170" stroke="#1f3c88" stroke-width="4" fill="none" stroke-dasharray="6 6"/><text x="150" y="208" font-size="18" text-anchor="middle" font-weight="bold">«Tilbakevendende elv»</text></svg>`,
+ confu:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#fdf0e6"/><g font-size="40" text-anchor="middle"><text x="60" y="90">👨‍👩‍👦</text><text x="150" y="90">🏯</text><text x="240" y="90">👑</text></g><g font-size="15" text-anchor="middle"><text x="60" y="120">Foreldre</text><text x="150" y="120">Forfedre</text><text x="240" y="120">Øvrighet</text></g><text x="150" y="170" font-size="20" text-anchor="middle" font-weight="bold">Plikt og respekt</text><text x="150" y="198" font-size="14" text-anchor="middle">Kung Futse (Konfucius) sin lære</text></svg>`,
+ n37:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#fff3c4"/><text x="150" y="120" font-size="110" font-weight="900" text-anchor="middle" fill="#b5121b">37</text><text x="150" y="160" font-size="20" text-anchor="middle">37. breddegrad = 37 bevegelser</text><text x="150" y="196" font-size="16" text-anchor="middle">Diagram = kinesisk tegn for «lærer»</text></svg>`
+};
+
+/* ---------- Learning content (from the book) ---------- */
+const LEARN = {
+ jg:{name:"Joong-Gun Tul", slides:[
+  {img:S.teacher, t:`<b>Joong-Gun</b> har navnet sitt etter <b>An Joong-Gun</b>, en av Koreas største <b>patrioter</b>.<br><br>Han var <b>lærer</b> og ledet sin egen skole: <b>Sam Heung-skolen</b>.`, m:"Joong-Gun = patrioten An Joong-Gun 🇰🇷"},
+  {img:S.map, t:`Han levde i en urolig tid. Korea ble <b>okkupert av Japan</b>.<br><br>An Joong-Gun var svært aktiv i <b>motstandsbevegelsen</b>. Han ledet en <b>geriljagruppe med ca. 300 soldater</b> og presset japanerne i den <b>nordlige delen av Korea</b>.`},
+  {img:S.ito, t:`<b>Hiro Bumi Ito</b> var en ledende statsmann i Japan. Han ble den <b>første generalguvernøren i Korea i 1905</b>.<br><br>Japan begynte å <b>selge koreansk territorium til Kina</b>. Det gjorde An Joong-Gun enda mer bestemt på å gjøre motstand.`, m:"Ito = første japanske generalguvernør i Korea"},
+  {img:S.station, t:`Ito skulle møte en russisk general (<b>General Kokotsteff</b>). An Joong-Gun ventet på <b>jernbanestasjonen i Harbin</b>.<br><br>Da generalen kom, <b>skjøt han Hiro Bumi Ito</b> – selv om han visste at han ville bli tatt.`, m:"Hvor? 🚂 Jernbanestasjonen i HARBIN"},
+  {img:S.prison, t:`Han ble <b>torturert i japansk fengsel i 5 måneder</b>, men <b>mistet aldri motet</b>.<br><br>På veggen i fengselscellen skrev han <b>«De beste elvene og fjellene»</b> – en hyllest til landet Korea.`},
+  {img:S.n32, t:`Den <b>26. mars 1910</b> ble han henrettet i <b>Lui-Shung-fengselet</b>.<br><br>De <b>32 bevegelsene</b> i mønsteret står for <b>An Joong-Guns alder</b> da han ble henrettet.`, m:"32 bevegelser = 32 år gammel 🎂"}
+ ]},
+ tg:{name:"Toi-Gye Tul", slides:[
+  {img:S.scholar, t:`<b>Toi-Gye</b> er <b>forfatternavnet</b> (penne­navnet) til den kjente <b>læreren Yi Hwang</b>.<br><br>Han levde fra <b>1501 til 1570</b>.`, m:"Toi-Gye = Yi Hwang, lærer, 1501–1570 📜"},
+  {img:S.lat37, t:`Yi Hwang ble født i <b>Kyong Sang Do-provinsen</b>.<br><br>Fødestedet ligger på den <b>37. breddegrad</b> – derfor har mønsteret <b>37 bevegelser</b>.`, m:"37 bevegelser = 37. breddegrad 🌍"},
+  {img:S.confu, t:`Han var meget intelligent, tok høy utdannelse og var en <b>autoritet innen neokonfusianismen</b>.<br><br>Konfusianismen bygger på kineseren <b>Kung Futses</b> lære: <b>pliktfølelse og respekt</b> for foreldre, forfedre og øvrighet.`},
+  {img:S.river, t:`Navnet <b>Toi-Gye</b> betyr <b>«tilbakevendende elv»</b>.`, m:"Toi-Gye = «tilbakevendende elv» 🌊"},
+  {img:S.n37, t:`<b>Diagrammet</b> (mønsterets form) representerer det <b>kinesiske tegnet for «lærer»</b>.<br><br>Husk: <b>37</b> bevegelser – <b>37.</b> breddegrad!`, m:"Diagram = kinesisk tegn for lærer 👨‍🏫"}
+ ]}
+};
+const TERMS = [
+ ["Firevendinger","Saju"],
+ ["Gjennomtrengende sidespark (firevendinger)","Saju yop cha jirugi"],
+ ["Svingspark (firevendinger)","Saju dollyo chagi"],
+ ["Gjennomtrengende bakspark (firevendinger)","Saju dwit cha jirugi"],
+ ["Frontspark / svingspark (firevendinger)","Saju ap / dollyo chagi"],
+ ["Svingspark / sidespark (firevendinger)","Saju dollyo / yop chagi"],
+ ["Tre-steg sparring","Sambo matsogi"],
+ ["To-steg sparring","Ibo matsogi"],
+ ["En-steg sparring","Ilbo matsogi"],
+ ["Selvforsvar","Ho sin sul"],
+ ["Frisparring","Jayoo matsogi"],
+ ["Omvendt svingspark","Bandae dollyo chagi"],
+ ["Flygende gjennomtrengende sidespark","Twimyo yop cha jirugi"],
+ ["Mønster","Tul"]
+];
+
+/* ---------- Questions ---------- */
+const Q = [
+ // Joong-Gun
+ {c:"jg",q:"Hvem har Joong-Gun Tul navnet sitt etter?",a:"Patrioten An Joong-Gun",w:["Læreren Yi Hwang","Kong Sejong","Admiral Yi Sun-Sin"],e:"Joong-Gun er oppkalt etter patrioten An Joong-Gun."},
+ {c:"jg",q:"Hvor mange bevegelser har Joong-Gun Tul?",a:"32",w:["37","29","24"],e:"32 bevegelser – like mange som An Joong-Guns alder da han ble henrettet."},
+ {c:"jg",q:"Hva står de 32 bevegelsene i Joong-Gun for?",a:"An Joong-Guns alder da han ble henrettet",w:["Antall soldater han ledet","Breddegraden han ble født på","Antall måneder i fengsel"],e:"Han var 32 år da han ble henrettet i 1910."},
+ {c:"jg",q:"Hvem skjøt An Joong-Gun?",a:"Hiro Bumi Ito",w:["General Kokotsteff","Yi Hwang","Kung Futse"],e:"Han skjøt Hiro Bumi Ito, den første japanske generalguvernøren i Korea."},
+ {c:"jg",q:"Hvem var Hiro Bumi Ito?",a:"Den første japanske generalguvernøren i Korea",w:["En koreansk lærer","En russisk general","Koreas konge"],e:"Ito var en ledende statsmann i Japan og første generalguvernør i Korea."},
+ {c:"jg",q:"Hvilket år ble Hiro Bumi Ito generalguvernør i Korea (ifølge boka)?",a:"1905",w:["1910","1950","1501"],e:"Han ble utnevnt i 1905."},
+ {c:"jg",q:"Hvor skjøt An Joong-Gun Hiro Bumi Ito?",a:"På jernbanestasjonen i Harbin",w:["I fengselet Lui-Shung","På en skole i Seoul","På et skip"],e:"Det skjedde på jernbanestasjonen i Harbin."},
+ {c:"jg",q:"Hvem skulle Hiro Bumi Ito møte på stasjonen?",a:"En russisk general (Kokotsteff)",w:["Koreas konge","En japansk keiser","Yi Hwang"],e:"Ito skulle møte den russiske generalen Kokotsteff."},
+ {c:"jg",q:"Hvilket år ble An Joong-Gun henrettet?",a:"1910",w:["1905","1945","1570"],e:"Han ble henrettet 26. mars 1910."},
+ {c:"jg",q:"Hvilken dato ble An Joong-Gun henrettet?",a:"26. mars 1910",w:["17. mai 1910","1. januar 1905","26. oktober 1950"],e:"26. mars 1910."},
+ {c:"jg",q:"I hvilket fengsel ble An Joong-Gun henrettet?",a:"Lui-Shung-fengselet",w:["Harbin-fengselet","Seoul-fengselet","Kyong Sang-fengselet"],e:"Han ble henrettet i Lui-Shung-fengselet."},
+ {c:"jg",q:"Hva skrev An Joong-Gun på veggen i fengselscellen?",a:"«De beste elvene og fjellene»",w:["«Tilbakevendende elv»","«Aldri gi opp»","«Korea for alltid»"],e:"«De beste elvene og fjellene» – en hyllest til Korea."},
+ {c:"jg",q:"Hvor lenge ble An Joong-Gun torturert i fengsel?",a:"5 måneder",w:["5 dager","32 dager","3 år"],e:"Han ble torturert i 5 måneder, men mistet aldri motet."},
+ {c:"jg",q:"Hva het skolen An Joong-Gun ledet?",a:"Sam Heung-skolen",w:["Toi-Gye-skolen","Harbin-skolen","Chang Hon-skolen"],e:"Han var lærer og ledet Sam Heung-skolen."},
+ {c:"jg",q:"Hvor mange soldater hadde geriljagruppen til An Joong-Gun?",a:"Ca. 300",w:["Ca. 32","Ca. 3000","Ca. 37"],e:"Han ledet en geriljagruppe med ca. 300 soldater."},
+ {c:"jg",q:"Hvilket land hadde okkupert Korea på An Joong-Guns tid?",a:"Japan",w:["Kina","Russland","Norge"],e:"Korea ble okkupert av Japan."},
+ {c:"jg",q:"Hvilket yrke hadde An Joong-Gun?",a:"Lærer",w:["Konge","Bonde","Kokk"],e:"Han var lærer og ledet sin egen skole."},
+ // Toi-Gye
+ {c:"tg",q:"Hva er Toi-Gye?",a:"Forfatternavnet til læreren Yi Hwang",w:["Navnet på en elv i Japan","En kjent general","Et fengsel"],e:"Toi-Gye er forfatternavnet (pennenavnet) til Yi Hwang."},
+ {c:"tg",q:"Hvor mange bevegelser har Toi-Gye Tul?",a:"37",w:["32","29","30"],e:"37 bevegelser – han ble født på den 37. breddegrad."},
+ {c:"tg",q:"Hva står de 37 bevegelsene i Toi-Gye for?",a:"Fødestedet hans på den 37. breddegrad",w:["Alderen hans","Antall elever han hadde","Antall bøker han skrev"],e:"Fødestedet hans ligger på den 37. breddegrad."},
+ {c:"tg",q:"Når levde Yi Hwang?",a:"1501–1570",w:["1879–1910","1905–1950","1397–1450"],e:"Yi Hwang levde fra 1501 til 1570."},
+ {c:"tg",q:"Hva representerer diagrammet i Toi-Gye?",a:"Det kinesiske tegnet for «lærer»",w:["Bokstaven I","Koreas flagg","En elv"],e:"Diagrammet er det kinesiske tegnet for lærer."},
+ {c:"tg",q:"Hva betyr navnet Toi-Gye?",a:"«Tilbakevendende elv»",w:["«De beste elvene og fjellene»","«Modig kriger»","«Høyt fjell»"],e:"Toi-Gye betyr «tilbakevendende elv»."},
+ {c:"tg",q:"Yi Hwang var en autoritet innen…",a:"Neokonfusianismen",w:["Buddhismen","Taekwondo","Krigskunst"],e:"Han var en autoritet innen neokonfusianismen."},
+ {c:"tg",q:"I hvilken provins ble Yi Hwang født?",a:"Kyong Sang Do",w:["Harbin","Lui-Shung","Seoul"],e:"Han ble født i Kyong Sang Do-provinsen."},
+ {c:"tg",q:"Konfusianismen bygger på læren til…",a:"Kung Futse",w:["An Joong-Gun","Hiro Bumi Ito","Yi Hwang"],e:"Konfusianismen bygger på kineseren Kung Futses lære."},
+ {c:"tg",q:"Hva var viktig i konfusianismen?",a:"Pliktfølelse og respekt for foreldre, forfedre og øvrighet",w:["Å vinne kamper","Å reise mye","Å bli rik"],e:"Pliktfølelse og respekt for foreldre, forfedre og øvrighet."},
+ {c:"tg",q:"Hvilket yrke hadde Yi Hwang?",a:"Lærer",w:["Soldat","Konge","Sjømann"],e:"Han var en kjent lærer."},
+ // Ord
+ {c:"ord",q:"Hva betyr «Saju»?",a:"Firevendinger",w:["Selvforsvar","Frisparring","Mønster"],e:"Saju = firevendinger (teknikk i fire retninger)."},
+ {c:"ord",q:"Hva heter «gjennomtrengende sidespark» i firevendinger?",a:"Saju yop cha jirugi",w:["Saju dwit cha jirugi","Saju dollyo chagi","Saju ap chagi"],e:"Yop = side. Saju yop cha jirugi."},
+ {c:"ord",q:"Hva heter «gjennomtrengende bakspark» i firevendinger?",a:"Saju dwit cha jirugi",w:["Saju yop cha jirugi","Bandae dollyo chagi","Saju dollyo chagi"],e:"Dwit = bak. Saju dwit cha jirugi."},
+ {c:"ord",q:"Hva betyr «Dollyo chagi»?",a:"Svingspark",w:["Frontspark","Sidespark","Bakspark"],e:"Dollyo chagi = svingspark."},
+ {c:"ord",q:"Hva betyr «Ap chagi»?",a:"Frontspark",w:["Svingspark","Bakspark","Flygende spark"],e:"Ap = front/forover."},
+ {c:"ord",q:"Hva heter «omvendt svingspark»?",a:"Bandae dollyo chagi",w:["Twimyo yop cha jirugi","Saju dollyo chagi","Ilbo matsogi"],e:"Bandae dollyo chagi = omvendt svingspark."},
+ {c:"ord",q:"Hva heter «flygende gjennomtrengende sidespark»?",a:"Twimyo yop cha jirugi",w:["Bandae dollyo chagi","Saju yop cha jirugi","Jayoo matsogi"],e:"Twimyo = flygende."},
+ {c:"ord",q:"Hva betyr «Ilbo matsogi»?",a:"En-steg sparring",w:["To-steg sparring","Tre-steg sparring","Frisparring"],e:"Il = en. Ilbo matsogi = en-steg sparring."},
+ {c:"ord",q:"Hva betyr «Ibo matsogi»?",a:"To-steg sparring",w:["En-steg sparring","Tre-steg sparring","Selvforsvar"],e:"I = to. Ibo matsogi = to-steg sparring."},
+ {c:"ord",q:"Hva betyr «Sambo matsogi»?",a:"Tre-steg sparring",w:["En-steg sparring","Frisparring","Firevendinger"],e:"Sam = tre. Sambo matsogi = tre-steg sparring."},
+ {c:"ord",q:"Hva betyr «Ho sin sul»?",a:"Selvforsvar",w:["Frisparring","Mønster","Svingspark"],e:"Ho sin sul = selvforsvar."},
+ {c:"ord",q:"Hva betyr «Jayoo matsogi»?",a:"Frisparring",w:["Selvforsvar","En-steg sparring","Firevendinger"],e:"Jayoo matsogi = frisparring."},
+ {c:"ord",q:"Hvilke to mønstre skal du kunne til 3. gup?",a:"Joong-Gun og Toi-Gye",w:["Won-Hyo og Yul-Gok","Hwa-Rang og Choong-Moo","Do-San og Dan-Gun"],e:"Pensum for 3. gup: Joong-Gun Tul og Toi-Gye Tul."},
+ {c:"ord",q:"Hva betyr «Tul»?",a:"Mønster",w:["Belte","Spark","Sparring"],e:"Tul = mønster."}
+];
+
+/* ---------- State ---------- */
+let mode="alt", round=[], qi=0, points=0, streak=0, correct=0, wrongList=[], learnKey="jg", slideIdx=0;
+const $=id=>document.getElementById(id);
+const LS=(()=>{try{localStorage.setItem('_t','1');return localStorage}catch(e){return {}}})();
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0);if(id==='menu')loadStats();}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function loadStats(){$('best').textContent=(+LS.tkdBest||0)+" poeng";$('played').textContent=(+LS.tkdPlayed||0);}
+loadStats();
+
+/* ---------- Learn ---------- */
+function startLearn(k){learnKey=k;slideIdx=0;show('learn');['jg','tg','ord'].forEach(x=>$('t-'+x).classList.toggle('act',x===k));renderLearn();}
+function renderLearn(){
+ const c=$('learnCard');
+ if(learnKey==='ord'){
+  c.innerHTML=`<h2>🗣️ Koreanske ord (3. gup)</h2><p style="font-size:17px">Lille huskeregel: <b>il</b>=1, <b>i</b>=2, <b>sam</b>=3 · <b>ap</b>=front, <b>yop</b>=side, <b>dwit</b>=bak, <b>dollyo</b>=sving, <b>bandae</b>=omvendt, <b>twimyo</b>=flygende</p>
+  <table class="terms">${TERMS.map(t=>`<tr><td>${t[0]}</td><td>${t[1]}</td></tr>`).join('')}</table>
+  <div class="row" style="margin-top:14px"><span></span><button class="btn" style="background:var(--red)" onclick="startQuiz('ord')">⚔️ Quiz meg på ordene!</button></div>`;
+  return;
+ }
+ const L=LEARN[learnKey], s=L.slides[slideIdx], n=L.slides.length;
+ c.innerHTML=`<h2>${L.name} <span style="font-size:16px;color:#777">(${slideIdx+1}/${n})</span></h2>
+ <div class="slide"><div>${s.img}</div><div class="txt">${s.t}${s.m?`<div class="mem">💡 <b style="color:#7a4f00">Husk:</b> ${s.m}</div>`:''}</div></div>
+ <div class="dots">${L.slides.map((_,i)=>`<span class="${i===slideIdx?'on':''}"></span>`).join('')}</div>
+ <div class="row"><button class="btn sec" onclick="slide(-1)" ${slideIdx===0?'disabled':''}>◀ Forrige</button>
+ ${slideIdx<n-1?`<button class="btn" onclick="slide(1)">Neste ▶</button>`:`<button class="btn" style="background:var(--red)" onclick="startQuiz('${learnKey}')">⚔️ Quiz meg på ${L.name.split(' ')[0]}!</button>`}</div>`;
+}
+function slide(d){slideIdx+=d;renderLearn();}
+
+/* ---------- Quiz ---------- */
+const PRAISE=["Utmerket! 👏","Riktig! Du har trent godt.","Perfekt teknikk – i hodet også!","Sterkt! Ove er stolt.","Ja! Sånn skal det være.","Kjempebra!"];
+const COMFORT=["Ikke helt. Husk det til neste gang!","Nesten! Les forklaringen.","Ingen fare – vi lærer av feil.","Pust rolig. Du klarer neste!"];
+function pickQuiz(){show('pick')}
+function startQuiz(m){
+ mode=m;
+ let pool = m==='alt'?Q:Q.filter(x=>x.c===m);
+ round = shuffle(pool).slice(0, m==='alt'?15:10);
+ qi=0;points=0;streak=0;correct=0;wrongList=[];
+ show('quiz'); setOve('neutral', m==='alt'?"Graderingsprøve! 15 spørsmål. Konsentrer deg.":"Bøy for senseien, og så begynner vi! 🙇");
+ renderQ();
+}
+function setOve(mood,text){const o=$('ove');o.classList.remove('happy','sad','neutral');void o.offsetWidth;o.classList.add(mood);$('bubble').textContent="Ove: "+text;}
+function renderQ(){
+ const q=round[qi];
+ $('qnum').textContent=`Spørsmål ${qi+1}/${round.length}`;
+ $('pts').textContent=`⭐ ${points}`;
+ $('streak').textContent=streak>=2?`🔥 x${streak}`:'';
+ $('qtext').textContent=q.q;
+ const opts=shuffle([q.a,...q.w]);
+ $('opts').innerHTML='';
+ opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>answer(b,o===q.a);$('opts').appendChild(b);});
+ $('explain').classList.remove('on');$('next').style.display='none';
+}
+function answer(btn,ok){
+ const q=round[qi];
+ document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.textContent===q.a)b.classList.add('right');});
+ if(ok){
+  streak++;correct++;const gain=10+(streak>=3?5:0);points+=gain;
+  const p=$('pop');p.textContent='+'+gain+(streak>=3?' 🔥':'');p.classList.remove('go');void p.offsetWidth;p.classList.add('go');
+  setOve('happy',PRAISE[Math.floor(Math.random()*PRAISE.length)]);
+ } else {
+  btn.classList.add('wrong');streak=0;wrongList.push(q);
+  setOve('sad',COMFORT[Math.floor(Math.random()*COMFORT.length)]);
+ }
+ $('pts').textContent=`⭐ ${points}`;$('streak').textContent=streak>=2?`🔥 x${streak}`:'';
+ $('explain').innerHTML=(ok?'✅ ':'❌ Riktig svar: <b>'+q.a+'</b><br>')+'💡 '+q.e;$('explain').classList.add('on');
+ $('next').style.display='inline-block';$('next').textContent=qi<round.length-1?'Neste ➜':'Se resultat 🏁';
+}
+function nextQ(){qi++; if(qi<round.length)renderQ(); else finish();}
+function finish(){
+ const n=round.length, pct=correct/n;
+ LS.tkdPlayed=(+LS.tkdPlayed||0)+1;
+ const best=+LS.tkdBest||0, newBest=points>best; if(newBest)LS.tkdBest=points;
+ $('rTitle').textContent=pct===1?"🥇 PERFEKT! Du er klar!":pct>=.8?"🥈 Supert!":pct>=.5?"🥉 Bra jobba!":"💪 Godt forsøk!";
+ const st=pct===1?3:pct>=.8?2:pct>=.5?1:0;
+ $('rStars').textContent="⭐".repeat(st)+"☆".repeat(3-st);
+ $('rText').innerHTML=`${correct} av ${n} riktige · <b>${points} poeng</b>${newBest?' · 🏆 NY REKORD!':''}`;
+ $('rOve').textContent="Sensei Ove: "+(pct===1?"Du kan dette! Gå inn på graderingen med ro og selvtillit. 🙇":pct>=.8?"Veldig bra. Ta én runde til, så sitter det!":pct>=.5?"Du er på god vei. Les historiene en gang til og prøv igjen.":"Ingen stress. Les bildefortellingen, så prøver vi igjen sammen.");
+ $('rWrong').innerHTML=wrongList.length?`<h3>Øv litt mer på disse:</h3><ul style="font-size:17px">${wrongList.map(q=>`<li>${q.q} <b>→ ${q.a}</b></li>`).join('')}</ul>`:'';
+ show('result');
+}
+</script>
+</body>
+</html>
