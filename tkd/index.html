@@ -420,8 +420,59 @@ function renderLearn(){
 function slide(d){slideIdx+=d;renderLearn();}
 
 /* ---------- Quiz ---------- */
-const PRAISE=["Riktig. Godkjent.","Hmm. Korrekt. Bra.","Riktig. Du har lest leksa.","Godt. Neste!","Korrekt. Fortsett sånn.","*nikker* Riktig."];
-const COMFORT=["Feil. Les forklaringen nøye.","Nei. Det må du øve mer på.","Hmm. Ikke riktig. Konsentrer deg.","Feil. Pust, og ta neste."];
+/* ---------- Ove: hint-spørsmål og oppfølgere ---------- */
+const HINTS=[
+"Mønsteret heter Joong-Gun. Hvem i historien har nesten det samme navnet?",
+"Hvor gammel ble An Joong-Gun?",
+"Hvor gammel var han da han døde?",
+"Hvem var den japanske sjefen over Korea?",
+"Han kom fra Japan og ble sjef over Korea. Hva kaller vi en sånn sjef?",
+"Det var fem år før An Joong-Gun døde i 1910. Regn ut.",
+"Ito skulle ta toget. Hvor var stasjonen?",
+"Hvilket land kom generalen Kokotsteff fra?",
+"Han var 32 år. Det var samme år som datoen 26. mars …?",
+"Det var våren 1910. Hvilken måned kommer etter februar?",
+"Navnet begynner på L.",
+"Det var en hilsen til landet hans. Hva er det fineste i naturen i Korea?",
+"Det var mer enn noen uker, men mindre enn et år. Tenk på tallet 5.",
+"Navnet begynner med «Sam».",
+"Det var flere hundre. Tre hundre … eller tre tusen?",
+"Hvilket naboland ligger på andre siden av havet fra Korea?",
+"Han hadde sin egen skole. Hva er man da?",
+"Han skrev bøker, men brukte ikke sitt ekte navn. Hva var det ekte navnet?",
+"Tenk på breddegraden han ble født på.",
+"Usynlige streker rundt jorda … hvilket nummer?",
+"Han levde for over 450 år siden. Rett etter år 1500.",
+"Hva jobbet Yi Hwang som?",
+"Tenk på en elv som snur.",
+"Det handler om å være et godt menneske og vise respekt.",
+"Navnet starter med «Kyong».",
+"En kjent kinesisk lærer med navn som begynner på K.",
+"Hva gjør du når du bukker for senseien?",
+"Hva er formen på diagrammet i Toi-Gye et tegn for?",
+"Hvor mange retninger går du i når du gjør firevendinger?",
+"Yop = side. Hvilket svar har «yop» i seg?",
+"Dwit = bak. Hvilket svar har «dwit» i seg?",
+"Dollyo = drei rundt.",
+"Ap = alltid foran.",
+"Bandae = baklengs/omvendt.",
+"Twimyo = hoppe i lufta.",
+"Il = 1.",
+"I = 2.",
+"Sam = 3.",
+"Det handler om å beskytte seg selv.",
+"Jayoo betyr fri.",
+"Det er de to du har lest om i denne appen.",
+"Hva gjør du når du går Joong-Gun eller Toi-Gye?"
+];
+const FOLLOW={0:[3,2],1:[2],3:[6,4],4:[5],6:[7],8:[9,10],10:[11],12:[11],16:[13],17:[20,22],18:[19],19:[24],21:[27],23:[25,26],29:[30],35:[36,37]};
+Q.forEach((q,i)=>{q.h=HINTS[i];q.fu=(FOLLOW[i]||[]).map(j=>Q[j]);});
+const WRONG1=["Nei. Det der var ikke riktig.","Feil. Det står i boka, det.","Hmm. Der gjettet du, gjorde du ikke?","Nei, nei. Tenk deg om nå.","Det der kan du bedre."];
+const WRONG2=["Feil igjen. Det må du øve mer på.","Nei. Dette må sitte til gradering.","Feil. Les forklaringen nøye."];
+const FU_INTRO=["Riktig. Men da vil jeg vite:","Ja vel. Da tar vi en til:","Greit. Men kan du dette også?","Hmm, riktig. Men vent litt…","Korrekt. Men jeg er ikke ferdig med deg."];
+const PRAISE=["Riktig. Godkjent.","Hmm. Korrekt. Bra.","Riktig. Du har lest leksa.","Godt. Neste!","*nikker* Riktig."];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let tries=0;
 function pickQuiz(){show('pick')}
 function startQuiz(m){
  mode=m;
@@ -433,8 +484,8 @@ function startQuiz(m){
 }
 function setOve(mood,text){const o=$('ove');o.classList.remove('happy','sad','neutral');o.getBoundingClientRect();o.classList.add(mood);$('bubble').textContent="Ove: "+text;}
 function renderQ(){
- const q=round[qi];
- $('qnum').textContent=`Spørsmål ${qi+1}/${round.length}`;
+ const q=round[qi]; tries=0;
+ $('qnum').textContent=q.isFu?`🎯 Oppfølger fra Ove!`:`Spørsmål ${qi+1}/${round.length}`;
  $('pts').textContent=`⭐ ${points}`;
  $('streak').textContent=streak>=2?`🔥 x${streak}`:'';
  $('qtext').textContent=q.q;
@@ -445,18 +496,35 @@ function renderQ(){
 }
 function answer(btn,ok){
  const q=round[qi];
+ if(!ok && tries===0 && q.h){
+  tries=1;streak=0;btn.classList.add('wrong');btn.disabled=true;
+  setOve('sad',pick(WRONG1)+' Hint: '+q.h+' Prøv igjen.');
+  $('explain').innerHTML='🤔 <b>Ove gir deg en ny sjanse.</b> Svarer du riktig nå, får du 5 poeng.';$('explain').classList.add('on');
+  $('streak').textContent='';
+  return;
+ }
  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.textContent===q.a)b.classList.add('right');});
+ let fuAdded=false;
  if(ok){
-  streak++;correct++;const gain=10+(streak>=3?5:0);points+=gain;
-  const p=$('pop');p.textContent='+'+gain+(streak>=3?' 🔥':'');p.classList.remove('go');void p.offsetWidth;p.classList.add('go');
-  setOve('happy',PRAISE[Math.floor(Math.random()*PRAISE.length)]);
+  correct++;
+  let gain;
+  if(tries===1){gain=5;}else{streak++;gain=(q.isFu?15:10)+(streak>=3?5:0);}
+  points+=gain;
+  const p=$('pop');p.textContent='+'+gain+(streak>=3&&tries===0?' 🔥':'');p.classList.remove('go');void p.offsetWidth;p.classList.add('go');
+  const fus=(q.fu||[]).filter(f=>!round.slice(0,qi+1).some(r=>r.q===f.q));
+  if(!q.isFu && tries===0 && fus.length && Math.random()<0.75){
+   const f=pick(fus);
+   const later=round.findIndex((r,i)=>i>qi&&r.q===f.q); if(later>-1)round.splice(later,1);
+   round.splice(qi+1,0,Object.assign({},f,{isFu:true,fu:[]}));fuAdded=true;
+   setOve('happy',pick(FU_INTRO));
+  } else setOve('happy',tries===1?'Riktig. Men du trengte hjelp. Det må sitte bedre.':pick(PRAISE));
  } else {
   btn.classList.add('wrong');streak=0;wrongList.push(q);
-  setOve('sad',COMFORT[Math.floor(Math.random()*COMFORT.length)]);
+  setOve('sad',pick(WRONG2));
  }
  $('pts').textContent=`⭐ ${points}`;$('streak').textContent=streak>=2?`🔥 x${streak}`:'';
- $('explain').innerHTML=(ok?'✅ ':'❌ Riktig svar: <b>'+q.a+'</b><br>')+'💡 '+q.e;$('explain').classList.add('on');
- $('next').style.display='inline-block';$('next').textContent=qi<round.length-1?'Neste ➜':'Se resultat 🏁';
+ $('explain').innerHTML=(ok?'✅ ':'❌ Riktig svar: <b>'+q.a+'</b><br>')+'💡 '+q.e+(fuAdded?'<br><b>🎯 Ove har et oppfølgerspørsmål! (15 poeng)</b>':'');$('explain').classList.add('on');
+ $('next').style.display='inline-block';$('next').textContent=qi<round.length-1?(fuAdded?'Svar på oppfølgeren ➜':'Neste ➜'):'Se resultat 🏁';
 }
 function nextQ(){qi++; if(qi<round.length)renderQ(); else finish();}
 function finish(){
