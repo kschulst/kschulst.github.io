@@ -42,15 +42,10 @@ table.terms{width:100%;border-collapse:collapse;font-size:18px}
 table.terms td{padding:8px;border-bottom:1px solid #ddd}
 table.terms td:last-child{font-style:italic;font-weight:700;color:#1f3c88}
 /* Dojo */
-.dojo{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(#f3e3c3 0 62%,#b07a45 62% 100%);height:300px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
-.dojo .wallline{position:absolute;left:0;right:0;top:62%;height:6px;background:#7a4f28}
-.dojo .scroll{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:120px;height:120px;background:#fff;border:6px solid #6b3e1e;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:56px}
-.dojo .flagL,.dojo .flagR{position:absolute;top:26px;width:70px;height:46px;border:2px solid #333;background:#fff}
-.dojo .flagL{left:6%}.dojo .flagR{right:6%}
-.dojo .ove{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:200px}
-.dojo .kid{position:absolute;left:4%;bottom:-6px;width:120px}
-.bubble{position:absolute;right:4%;top:14px;max-width:38%;background:#fff;border-radius:16px;padding:10px 12px;font-size:17px;font-weight:600;box-shadow:0 4px 10px rgba(0,0,0,.25)}
-.bubble:after{content:"";position:absolute;left:-14px;top:30px;border:8px solid transparent;border-right:14px solid #fff}
+.dojo{position:relative;border-radius:18px;overflow:hidden;background:#c9d84b;height:340px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+@media(max-width:600px){.dojo{height:260px}}
+.bubble{position:absolute;right:3%;top:42%;max-width:36%;background:#fff;border-radius:16px;padding:10px 12px;font-size:17px;font-weight:600;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.bubble:after{content:"";position:absolute;left:-14px;top:14px;border:8px solid transparent;border-right:14px solid #fff}
 .hud{display:flex;justify-content:space-between;color:#fff;font-weight:800;font-size:20px;margin:10px 4px}
 .hud .pts{color:var(--gold)}
 .q{font-size:clamp(20px,3.5vw,26px);font-weight:800;margin-bottom:14px}
@@ -67,8 +62,8 @@ table.terms td:last-child{font-style:italic;font-weight:700;color:#1f3c88}
 .ove.happy .mouth-happy,.ove.sad .mouth-sad,.ove.neutral .mouth-neutral{display:block}
 .ove.happy{animation:bounce .5s}
 .ove.sad{animation:shake .4s}
-@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}40%{transform:translateX(-50%) translateY(-18px)}}
-@keyframes shake{0%,100%{transform:translateX(-50%)}25%{transform:translateX(-53%)}75%{transform:translateX(-47%)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .stars{font-size:48px;text-align:center;letter-spacing:6px}
 .belt{height:22px;border-radius:6px;background:var(--blue);position:relative;margin:10px auto;max-width:360px}
 .belt i{position:absolute;top:0;bottom:0;width:10px;background:#111}
@@ -126,50 +121,85 @@ table.terms td:last-child{font-style:italic;font-weight:700;color:#1f3c88}
 <section id="quiz" class="screen">
   <div class="hud"><span id="qnum">Spørsmål 1/10</span><span class="pts" id="pts">⭐ 0</span><span id="streak"></span></div>
   <div class="dojo">
-    <div class="scroll">道</div>
-    <div class="flagL" title="Norge"><svg viewBox="0 0 22 16" width="100%" height="100%"><rect width="22" height="16" fill="#ba0c2f"/><rect x="6" width="4" height="16" fill="#fff"/><rect y="6" width="22" height="4" fill="#fff"/><rect x="7" width="2" height="16" fill="#00205b"/><rect y="7" width="22" height="2" fill="#00205b"/></svg></div>
-    <div class="flagR" title="Korea"><svg viewBox="0 0 30 20" width="100%" height="100%"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5" fill="#cd2e3a"/><path d="M10 10a5 5 0 0 0 10 0a2.5 2.5 0 0 0-5 0a2.5 2.5 0 0 1-5 0" fill="#0047a0"/><g fill="#000"><rect x="3" y="3" width="4" height="1" transform="rotate(-34 5 3.5)"/><rect x="23" y="3" width="4" height="1" transform="rotate(34 25 3.5)"/><rect x="3" y="16" width="4" height="1" transform="rotate(34 5 16.5)"/><rect x="23" y="16" width="4" height="1" transform="rotate(-34 25 16.5)"/></g></svg></div>
-    <div class="wallline"></div>
-    <svg class="ove neutral" id="ove" viewBox="0 0 200 260">
-      <!-- legs -->
-      <rect x="70" y="190" width="26" height="66" rx="8" fill="#fff" stroke="#999"/>
-      <rect x="104" y="190" width="26" height="66" rx="8" fill="#fff" stroke="#999"/>
-      <!-- body dobok -->
-      <path d="M50 110 Q100 92 150 110 L158 200 L42 200 Z" fill="#fff" stroke="#999" stroke-width="2"/>
-      <path d="M100 104 L78 150 M100 104 L122 150" stroke="#222" stroke-width="5"/>
-      <!-- black belt -->
-      <rect x="44" y="160" width="112" height="14" fill="#111"/>
-      <path d="M95 172 l-12 26 l10 2 l8 -24 M105 172 l12 26 l-10 2 l-8 -24" fill="#111"/>
-      <text x="138" y="171" font-size="8" fill="#f4b400" font-weight="bold">IV</text>
-      <!-- arms crossed -->
-      <path d="M52 115 Q30 150 70 150 L130 146" stroke="#fff" stroke-width="22" stroke-linecap="round" fill="none"/>
-      <path d="M148 115 Q170 150 130 152 L72 146" stroke="#f0f0f0" stroke-width="22" stroke-linecap="round" fill="none"/>
-      <circle cx="132" cy="146" r="10" fill="#f2c9a0"/><circle cx="70" cy="150" r="10" fill="#f2c9a0"/>
-      <!-- head -->
-      <rect x="88" y="86" width="24" height="20" fill="#f2c9a0"/>
-      <circle cx="100" cy="60" r="36" fill="#f2c9a0"/>
-      <!-- hair grey, beard -->
-      <path d="M64 56 Q66 18 100 20 Q134 18 136 56 Q128 36 100 36 Q72 36 64 56Z" fill="#8a8a8a"/>
-      <path d="M72 74 Q100 112 128 74 Q120 96 100 98 Q80 96 72 74Z" fill="#9a9a9a"/>
-      <!-- eyebrows / eyes -->
-      <path d="M78 48 l16 4 M122 48 l-16 4" stroke="#555" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="87" cy="60" r="4" fill="#222"/><circle cx="113" cy="60" r="4" fill="#222"/>
-      <!-- mouths -->
-      <path class="mouth-neutral" d="M90 82 h20" stroke="#5a2a1a" stroke-width="4" stroke-linecap="round"/>
-      <path class="mouth-happy" d="M86 78 Q100 94 114 78" stroke="#5a2a1a" stroke-width="4" fill="#fff" stroke-linecap="round"/>
-      <path class="mouth-sad" d="M88 86 Q100 76 112 86" stroke="#5a2a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
-    </svg>
-    <svg class="kid" viewBox="0 0 120 170">
-      <!-- kid seen from behind -->
-      <circle cx="60" cy="40" r="26" fill="#5a3a22"/>
-      <path d="M22 80 Q60 62 98 80 L104 160 L16 160 Z" fill="#fff" stroke="#999" stroke-width="2"/>
-      <rect x="18" y="118" width="84" height="12" fill="#1f6feb"/>
-      <rect x="80" y="118" width="5" height="12" fill="#111"/><rect x="88" y="118" width="5" height="12" fill="#111"/><rect x="96" y="118" width="4" height="12" fill="#111"/>
-      <text x="60" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f3c88">DU</text>
+    <svg viewBox="0 0 800 340" preserveAspectRatio="xMidYMax slice" style="position:absolute;inset:0;width:100%;height:100%">
+      <rect width="800" height="250" fill="#c9d84b"/>
+      <rect width="800" height="22" fill="#e9e9e4"/><rect x="60" y="8" width="240" height="5" fill="#fff"/><rect x="480" y="8" width="260" height="5" fill="#fff"/>
+      <!-- speakers -->
+      <rect x="215" y="34" width="26" height="36" rx="3" fill="#1b1b1b"/><circle cx="228" cy="56" r="7" fill="#333"/>
+      <rect x="560" y="34" width="26" height="36" rx="3" fill="#1b1b1b"/><circle cx="573" cy="56" r="7" fill="#333"/>
+      <!-- clock -->
+      <rect x="620" y="90" width="74" height="22" rx="2" fill="#111"/><text x="657" y="107" font-family="monospace" font-size="16" fill="#ff3b30" text-anchor="middle">14:25</text>
+      <!-- door -->
+      <rect x="40" y="70" width="70" height="180" fill="#a7a7b0"/><circle cx="100" cy="160" r="3" fill="#555"/>
+      <!-- left banner ITF -->
+      <rect x="135" y="40" width="96" height="140" fill="#f4efe2" stroke="#ddd"/>
+      <circle cx="183" cy="88" r="30" fill="#1d3a7a"/><circle cx="183" cy="88" r="20" fill="#f4c430"/><circle cx="183" cy="88" r="12" fill="#1d3a7a"/>
+      <text x="183" y="146" font-size="26" font-weight="900" text-anchor="middle" fill="#111" font-family="Arial">itf</text>
+      <g><rect x="140" y="166" width="14" height="6" fill="#2a9d55"/><rect x="154" y="166" width="14" height="6" fill="#f4c430"/><rect x="168" y="166" width="14" height="6" fill="#1f6feb"/><rect x="182" y="166" width="14" height="6" fill="#d62828"/><rect x="196" y="166" width="14" height="6" fill="#111"/><rect x="210" y="166" width="16" height="6" fill="#2a9d55"/></g>
+      <!-- right banner Norway -->
+      <rect x="610" y="125" width="0" height="0"/>
+      <rect x="700" y="30" width="96" height="150" fill="#f4efe2" stroke="#ddd"/>
+      <circle cx="748" cy="96" r="38" fill="#fff" stroke="#1d3a7a" stroke-width="3"/><circle cx="748" cy="96" r="27" fill="#3b78c4"/>
+      <path d="M726 100 Q748 84 770 92" stroke="#fff" stroke-width="8" fill="none"/><path d="M748 92 l-8 22 M748 92 l10 20" stroke="#111" stroke-width="6"/>
+      <text x="748" y="160" font-size="13" font-weight="bold" text-anchor="middle" fill="#1d3a7a">NORWAY</text>
+      <!-- mat -->
+      <rect y="250" width="800" height="90" fill="#3d6fc6"/><rect y="250" width="800" height="14" fill="#ee6a43"/>
+      <path d="M0 300 H800 M200 264 V340 M400 264 V340 M600 264 V340" stroke="#3563b3" stroke-width="2"/>
+      <!-- chair behind -->
+      <rect x="360" y="110" width="80" height="60" rx="12" fill="#4b4f6b"/>
+      <!-- OVE -->
+      <g id="ove" class="ove neutral">
+        <path d="M340 205 Q342 150 372 140 L428 140 Q458 150 460 205 Z" fill="#23262e"/>
+        <path d="M384 140 L400 178 L416 140 Z" fill="#fff"/>
+        <path d="M396 146 L404 146 L407 186 L400 196 L393 186 Z" fill="#d61f26"/>
+        <path d="M384 140 L392 175 L376 150 Z M416 140 L408 175 L424 150 Z" fill="#1a1c22"/>
+        <circle cx="430" cy="160" r="4" fill="#eee" stroke="#1d3a7a" stroke-width="1.5"/>
+        <rect x="390" y="118" width="20" height="24" fill="#f0c3a1"/>
+        <ellipse cx="400" cy="100" rx="25" ry="29" fill="#f3c6a3"/>
+        <ellipse cx="375" cy="102" rx="4" ry="7" fill="#eab896"/><ellipse cx="425" cy="102" rx="4" ry="7" fill="#eab896"/>
+        <path d="M374 96 Q372 68 392 66 Q402 58 414 66 Q430 70 427 96 Q424 82 414 80 Q400 72 386 80 Q378 84 374 96Z" fill="#9b7442"/>
+        <path d="M388 72 Q400 62 418 70" stroke="#c19a5b" stroke-width="3" fill="none"/>
+        <path d="M386 92 l10 1 M404 93 l10 -1" stroke="#7a5a32" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="391" cy="99" r="2.6" fill="#222"/><circle cx="409" cy="99" r="2.6" fill="#222"/>
+        <path d="M400 102 l-3 9 h5" stroke="#d9a07e" stroke-width="2" fill="none"/>
+        <path class="mouth-neutral" d="M392 117 h16" stroke="#8a3a2a" stroke-width="2.6" stroke-linecap="round"/>
+        <path class="mouth-happy" d="M390 114 Q400 125 410 114" stroke="#8a3a2a" stroke-width="2.6" fill="#fff" stroke-linecap="round"/>
+        <path class="mouth-sad" d="M391 120 Q400 113 409 120" stroke="#8a3a2a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <!-- hands on table -->
+        <ellipse cx="375" cy="190" rx="14" ry="7" fill="#f0c3a1"/><ellipse cx="425" cy="190" rx="14" ry="7" fill="#f0c3a1"/>
+      </g>
+      <!-- table -->
+      <rect x="240" y="190" width="320" height="64" fill="#141414"/>
+      <rect x="236" y="244" width="328" height="20" fill="#bcd7f2"/><path d="M244 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M254 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M264 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M274 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M284 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M294 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M304 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M314 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M324 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M334 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M344 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M354 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M364 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M374 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M384 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M394 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M404 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M414 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M424 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M434 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M444 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M454 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M464 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M474 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M484 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M494 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M504 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M514 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M524 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M534 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M544 244 v20" stroke="#9fc2e6" stroke-width="2"/><path d="M554 244 v20" stroke="#9fc2e6" stroke-width="2"/>
+      <circle cx="400" cy="222" r="22" fill="#fff"/><circle cx="400" cy="222" r="15" fill="#6fa2d8"/><path d="M388 224 Q400 214 412 220" stroke="#fff" stroke-width="5" fill="none"/><path d="M402 220 l-5 12 M402 220 l6 11" stroke="#111" stroke-width="4"/>
+      <rect x="440" y="186" width="70" height="5" fill="#fff"/>
+      <!-- bottles & flowers -->
+      <rect x="262" y="160" width="10" height="30" rx="3" fill="#cde7f5" stroke="#8ab"/><rect x="264" y="154" width="6" height="7" fill="#2a64b8"/>
+      <rect x="276" y="158" width="11" height="32" rx="3" fill="#cdeedd" stroke="#8b9"/><rect x="278" y="152" width="7" height="7" fill="#2a9d55"/>
+      <path d="M300 170 h30 l-4 20 h-22 Z" fill="#fff" stroke="#ccc"/>
+      <g fill="#3f8a3a"><ellipse cx="308" cy="162" rx="9" ry="6"/><ellipse cx="322" cy="162" rx="9" ry="6"/><ellipse cx="315" cy="155" rx="8" ry="6"/></g>
+      <g fill="#e2452f"><circle cx="306" cy="150" r="3"/><circle cx="314" cy="146" r="3"/><circle cx="322" cy="150" r="3"/><circle cx="318" cy="142" r="2.5"/><circle cx="310" cy="142" r="2.5"/></g>
+      <!-- KID (you), seen from behind -->
+      <g transform="translate(150 158) scale(.88)">
+        <rect x="-26" y="100" width="22" height="70" fill="#fafafa" stroke="#ccc"/><rect x="4" y="100" width="22" height="70" fill="#fafafa" stroke="#ccc"/>
+        <path d="M-40 30 Q0 18 40 30 L44 108 L-44 108 Z" fill="#fafafa" stroke="#ccc" stroke-width="2"/>
+        <path d="M-40 34 L-56 92 M40 34 L56 92" stroke="#fafafa" stroke-width="18" stroke-linecap="round"/>
+        <path d="M-40 34 L-56 92 M40 34 L56 92" stroke="#ddd" stroke-width="1" fill="none"/>
+        <circle cx="-57" cy="96" r="7" fill="#f6d2b8"/><circle cx="57" cy="96" r="7" fill="#f6d2b8"/>
+        <text x="0" y="56" font-size="10" font-weight="bold" text-anchor="middle" fill="#111">TAEKWON-DO</text>
+        <rect x="-44" y="80" width="88" height="12" fill="#2a54b8"/><rect x="-44" y="84" width="88" height="3" fill="#fff"/>
+        <path d="M-6 92 l-6 26 l8 1 l4 -26 M6 92 l6 26 l-8 1 l-4 -26" fill="#2a54b8"/>
+        <rect x="-8" y="18" width="16" height="14" fill="#f6d2b8"/>
+        <path d="M-26 0 Q-28 -30 0 -32 Q28 -30 26 0 L27 22 Q14 28 0 26 Q-14 28 -27 22 Z" fill="#e8a24a"/>
+        <path d="M-20 -10 Q0 -28 20 -10" stroke="#d68a32" stroke-width="2" fill="none"/>
+        <path d="M-10 -26 L-12 22 M0 -30 V24 M10 -26 L12 22" stroke="#d68a32" stroke-width="1.5" fill="none"/>
+        <text x="0" y="200" font-size="15" font-weight="bold" text-anchor="middle" fill="#fff">DU</text>
+      </g>
     </svg>
     <div class="bubble" id="bubble">Velkommen til dojoen min!</div>
     <div class="pop" id="pop">+10</div>
   </div>
+
   <div class="card" style="margin-top:14px">
     <div class="q" id="qtext"></div>
     <div class="opts" id="opts"></div>
@@ -386,7 +416,7 @@ function startQuiz(m){
  show('quiz'); setOve('neutral', m==='alt'?"Graderingsprøve! 15 spørsmål. Konsentrer deg.":"Bøy for senseien, og så begynner vi! 🙇");
  renderQ();
 }
-function setOve(mood,text){const o=$('ove');o.classList.remove('happy','sad','neutral');void o.offsetWidth;o.classList.add(mood);$('bubble').textContent="Ove: "+text;}
+function setOve(mood,text){const o=$('ove');o.classList.remove('happy','sad','neutral');o.getBoundingClientRect();o.classList.add(mood);$('bubble').textContent="Ove: "+text;}
 function renderQ(){
  const q=round[qi];
  $('qnum').textContent=`Spørsmål ${qi+1}/${round.length}`;
